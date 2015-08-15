@@ -9,5 +9,5 @@ Have a look at the [Quick Start Guide](quick-start-guide).
 | Name  | Description  |
 | ------------- | ------------- |
 | [app](app-config)   | Global application configuration.  |
-| [cache/main](app-config)   | Global cache configuration.  |
-| [db/main](app-config)   | Global database configuration.  |
+| [cache/main](cache-config)   | Global cache configuration.  |
+| [db/main](db-config)   | Global database configuration.  |
