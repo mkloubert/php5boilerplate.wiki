@@ -237,3 +237,23 @@ class MyModule {
     }
 }
 ```
+
+#### var
+
+Defines the variable that should contain used for the module name.
+
+If you want define an own variable:
+
+```json
+{
+  "modules": {
+    "var": "myModuleVar"
+  }
+}
+```
+
+You have to edit the following role in the `.htaccess` file (souhle be last line):
+
+```apache
+RewriteRule ^(.*)$ index.php?myModuleVar=$1 [QSA,L]
+```
