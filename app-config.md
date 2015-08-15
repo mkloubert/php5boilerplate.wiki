@@ -78,95 +78,6 @@ Configures the general behavior of modules.
 
 Defines the general behavior of module actions.
 
-#### default
-
-Defines the name of the default module. The default value is `index`.
-
-#### meta
-
-Configures behavior of module meta data.
-
-#### methods
-
-Defines the methods for common module actions (all methods have to be public and non-static):
-
-| Name  | Description  |
-| ------------- | ------------- |
-| render   | Executes the module and renders it output. The default value is `render`.  |
-| updateContext   | Is used by the application to submit the (new) module context. Such a method is not required. If it does not exist, it is not called. The default value is `updateContext`.  |
-If we define the values in the follwing example:
-
-```json
-{
-  "modules": {
-    "methods": {
-      "render": "myRenderMethod",
-      "updateContext": "myUpdateContextMethod"
-    }
-  }
-}
-```
-
-The module class has to contain the method `myRenderMethod` and (if you want) `myUpdateContextMethod`:
-
-```php
-<?php
-
-namespace MyPage\Modules;
-
-use \php5bp\Modules\ContextInterface as ModuleContext;
-
-
-class MyModule {
-    public function myRenderMethod() {
-        try {
-            // return the content for output
-        }
-        catch (\Exception $ex) {
-            return $ex;
-        }
-    }
-
-    public function myUpdateContextMethod(ModuleContext $ctx) {
-        // ...
-    }
-}
-```
-
-##### provider
-
-Defines the class that provides the meta data for a module. The default class is `\php5bp\Modules\Meta\Provider`.
-
-You can define your own class, for example if you want to read the data from database instead from a config file.
-
-First you have to define a class that is inherited from `\php5bp\Modules\Meta\ProviderInterface` interface.
-
-```php
-<?php
-
-namespace MyPage\Modules\Meta;
-
-class MyMetaProvider implements \php5bp\Modules\Meta\ProviderInterface {
-    public function getModuleMetaByName($moduleName) {
-        // return a PHP array that contains the meta data
-    }
-}
-```
-
-In that example the code has to be stored in a file called `system/classes/MyPage/Modules/Meta/MyMetaProvider.php`.
-
-In the configuration file you have to define the follwoing value:
-
-```json
-{
-  "modules": {
-    "meta": {
-      "provider": "\\MyPage\\Modules\\Meta\\MyMetaProvider"
-    }
-  }
-}
-```
-
 ##### source
 
 Defines where the system has to look for the action name. The default value is `request`.
@@ -237,3 +148,92 @@ The name of the variable that contains the name of a module action.
 ```
 
 In that example you have to submit the action name to the `myActionVar` variable: `/mymodule?myActionVar=myaction`
+
+#### default
+
+Defines the name of the default module. The default value is `index`.
+
+#### meta
+
+Configures behavior of module meta data.
+
+##### provider
+
+Defines the class that provides the meta data for a module. The default class is `\php5bp\Modules\Meta\Provider`.
+
+You can define your own class, for example if you want to read the data from database instead from a config file.
+
+First you have to define a class that is inherited from `\php5bp\Modules\Meta\ProviderInterface` interface.
+
+```php
+<?php
+
+namespace MyPage\Modules\Meta;
+
+class MyMetaProvider implements \php5bp\Modules\Meta\ProviderInterface {
+    public function getModuleMetaByName($moduleName) {
+        // return a PHP array that contains the meta data
+    }
+}
+```
+
+In that example the code has to be stored in a file called `system/classes/MyPage/Modules/Meta/MyMetaProvider.php`.
+
+In the configuration file you have to define the follwoing value:
+
+```json
+{
+  "modules": {
+    "meta": {
+      "provider": "\\MyPage\\Modules\\Meta\\MyMetaProvider"
+    }
+  }
+}
+```
+
+#### methods
+
+Defines the methods for common module actions (all methods have to be public and non-static):
+
+| Name  | Description  |
+| ------------- | ------------- |
+| render   | Executes the module and renders it output. The default value is `render`.  |
+| updateContext   | Is used by the application to submit the (new) module context. Such a method is not required. If it does not exist, it is not called. The default value is `updateContext`.  |
+If we define the values in the follwing example:
+
+```json
+{
+  "modules": {
+    "methods": {
+      "render": "myRenderMethod",
+      "updateContext": "myUpdateContextMethod"
+    }
+  }
+}
+```
+
+The module class has to contain the method `myRenderMethod` and (if you want) `myUpdateContextMethod`:
+
+```php
+<?php
+
+namespace MyPage\Modules;
+
+use \php5bp\Modules\ContextInterface as ModuleContext;
+
+
+class MyModule {
+    public function myRenderMethod() {
+        try {
+            // return the content for output
+        }
+        catch (\Exception $ex) {
+            return $ex;
+        }
+    }
+
+    public function myUpdateContextMethod(ModuleContext $ctx) {
+        // ...
+    }
+}
+```
