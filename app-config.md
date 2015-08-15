@@ -92,6 +92,7 @@ Allowed values are:
 | environment   | [$_ENV](http://php.net/manual/en/reserved.variables.environment.php)  |
 | files   | [$_FILES](http://php.net/manual/en/reserved.variables.files.php)  |
 | get   | [$_GET](http://php.net/manual/en/reserved.variables.get.php)  |
+| globals   | Global application variable (not from [$GLOBALS](http://php.net/manual/en/reserved.variables.globals.php)!)  |
 | headers   | HTTP request header  |
 | post   | [$_POST](http://php.net/manual/en/reserved.variables.post.php)  |
 | request   | [$_REQUEST](http://php.net/manual/en/reserved.variables.request.php)  |
