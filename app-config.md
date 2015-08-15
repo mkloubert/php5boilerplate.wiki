@@ -135,7 +135,7 @@ Another way to do this (but not recommended):
 
 ##### var
 
-The name of the variable that contains the name of a module action.
+The name of the variable that contains the name of a module action. The default value is `action`.
 
 ```json
 {
