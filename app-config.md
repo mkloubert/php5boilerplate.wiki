@@ -94,6 +94,7 @@ Allowed values are:
 | post   | [$_POST](http://php.net/manual/en/reserved.variables.post.php)  |
 | request   | [$_REQUEST](http://php.net/manual/en/reserved.variables.request.php)  |
 | session   | [$_SESSION](http://php.net/manual/en/reserved.variables.session.php)  |
+| server   | [$_SERVER](http://php.net/manual/en/reserved.variables.server.php)  |
 | vars   | Execution context  |
 
 Look in `$_POST` array only:
