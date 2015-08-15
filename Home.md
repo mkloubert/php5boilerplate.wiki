@@ -1,5 +1,9 @@
 # php5boilerplate Wiki
 
+## Getting started
+
+Have a look at the [Quick Start Guide](quick-start-guide).
+
 ## Configuration
 
 | Name  | Description  |
