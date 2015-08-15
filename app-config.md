@@ -4,7 +4,7 @@
 
 Global application configuration.
 
-Example for an extended *app.json* file:
+Example for an extended `app.json` file:
 
 ```json
 {
