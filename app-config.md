@@ -78,9 +78,51 @@ Configures the general behavior of modules.
 
 Defines the general behavior of module actions.
 
+#### default
+
+Defines the name of the default module. The default value is `index`.
+
+#### meta
+
+Configures behavior of module meta data.
+
+##### provider
+
+Defines the class that provides the meta data for a module. The default class is `\php5bp\Modules\Meta\Provider`.
+
+You can define your own class, for example if you want to read the data from database instead from a config file.
+
+First you have to define a class that is inherited from `\php5bp\Modules\Meta\ProviderInterface` interface.
+
+```php
+<?php
+
+namespace MyPage\Modules\Meta;
+
+class MyMetaProvider implements \php5bp\Modules\Meta\ProviderInterface {
+    public function getModuleMetaByName($moduleName) {
+        // return a PHP array that contains the meta data
+    }
+}
+```
+
+In that example the code has to be stored in a file called `system/classes/MyPage/Modules/Meta/MyMetaProvider.php`.
+
+In the configuration file you have write the follwoing entry:
+
+```json
+{
+  "modules": {
+    "meta": {
+      "provider": "\\MyPage\\Modules\\Meta\\MyMetaProvider"
+    }
+  }
+}
+```
+
 ##### source
 
-Defines where the system has to look for the action name.
+Defines where the system has to look for the action name. The default value is `request`.
 
 Allowed values are:
 
