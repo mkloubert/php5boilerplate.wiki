@@ -267,10 +267,21 @@ RewriteRule ^(.*)$ index.php?myModuleVar=$1 [QSA,L]
 
 ### views
 
-Defines the common views in the `sys/views` folder:
+Defines the common views in the `sys/views` folder.
+
+```json
+{
+  "views": {
+    "default": "main",
+    "json": "json",
+    "null": "null"
+  }
+}
+```
 
 | Name  | Description  |
 | ------------- | ------------- |
 | default   | The name of the default view. The default value is `main`.  |
 | json   | Is used to output content as JSON string. The default value is `json`.  |
 | null   | Is used supress the output of content. The default value is `null`.  |
+
