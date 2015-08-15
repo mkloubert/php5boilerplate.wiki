@@ -221,14 +221,19 @@ namespace MyPage\Modules;
 
 use \php5bp\Modules\ContextInterface as ModuleContext;
 
-
 class MyModule {
     public function myRenderMethod() {
+        \ob_start();
         try {
-            // return the content for output
+            // TODO
+
+            return \ob_get_contents();
         }
         catch (\Exception $ex) {
             return $ex;
+        }
+        finally {
+            \ob_end_clean();
         }
     }
 
