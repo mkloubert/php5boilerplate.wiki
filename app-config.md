@@ -86,6 +86,53 @@ Defines the name of the default module. The default value is `index`.
 
 Configures behavior of module meta data.
 
+#### methods
+
+Defines the methods for common module actions (all methods have to be public and non-static):
+
+| Name  | Description  |
+| ------------- | ------------- |
+| render   | Executes the module and renders it output. The default value is `render`.  |
+| updateContext   | Is used by the application to submit the (new) module context. Such a method is not required. If it does not exist, it is not called. The default value is `updateContext`.  |
+If we define the values in the follwing example:
+
+```json
+{
+  "modules": {
+    "methods": {
+      "render": "myRenderMethod",
+      "updateContext": "myUpdateContextMethod"
+    }
+  }
+}
+```
+
+The module class has to contain the method `myRenderMethod` and (if you want) `myUpdateContextMethod`:
+
+```php
+<?php
+
+namespace MyPage\Modules;
+
+use \php5bp\Modules\ContextInterface as ModuleContext;
+
+
+class MyModule {
+    public function myRenderMethod() {
+        try {
+            // return the content for output
+        }
+        catch (\Exception $ex) {
+            return $ex;
+        }
+    }
+
+    public function myUpdateContextMethod(ModuleContext $ctx) {
+        // ...
+    }
+}
+```
+
 ##### provider
 
 Defines the class that provides the meta data for a module. The default class is `\php5bp\Modules\Meta\Provider`.
