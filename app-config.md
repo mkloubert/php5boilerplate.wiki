@@ -108,7 +108,7 @@ class MyMetaProvider implements \php5bp\Modules\Meta\ProviderInterface {
 
 In that example the code has to be stored in a file called `system/classes/MyPage/Modules/Meta/MyMetaProvider.php`.
 
-In the configuration file you have write the follwoing entry:
+In the configuration file you have to define the follwoing value:
 
 ```json
 {
