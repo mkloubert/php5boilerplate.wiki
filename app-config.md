@@ -2,6 +2,8 @@
 
 ## app
 
+Global application configuration.
+
 Example for an extended *app.json* file:
 
 ```json
