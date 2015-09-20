@@ -41,7 +41,7 @@ class IndexModule extends ModuleBase {
 }
 ```
 
-Now create a `meta.json` file in the same folder and write the same of the module's class there:
+Now create a `meta.json` file in the same folder and write the full name of the module's class there:
 
 ```json
 {
