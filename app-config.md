@@ -260,7 +260,7 @@ If you want define an own variable:
 }
 ```
 
-You have to edit the following rule in the `.htaccess` file (souhle be last line):
+You have to edit the following rule in the `.htaccess` file (should be last line):
 
 ```apache
 RewriteRule ^(.*)$ index.php?myModuleVar=$1 [QSA,L]
