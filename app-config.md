@@ -260,7 +260,7 @@ If you want define an own variable:
 }
 ```
 
-You have to edit the following role in the `.htaccess` file (souhle be last line):
+You have to edit the following rule in the `.htaccess` file (souhle be last line):
 
 ```apache
 RewriteRule ^(.*)$ index.php?myModuleVar=$1 [QSA,L]
@@ -284,5 +284,5 @@ Defines the common views in the `sys/views` folder.
 | ------------- | ------------- |
 | default   | The name of the default view. The default value is `main`.  |
 | json   | Is used to output content as JSON string. The default value is `json`.  |
-| null   | Is used supress the output of content. The default value is `null`.  |
+| null   | Is used to supress the output of content. The default value is `null`.  |
 
